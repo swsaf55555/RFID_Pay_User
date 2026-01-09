@@ -1,0 +1,54 @@
+﻿<Window x:Class="rfid_.Payment"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:webview="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="会员卡自助系统 - 在线支付（如长时间没反应请点右下角刷新或关闭重试）" Height="640" Width="1132"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+
+        <!-- WebView2 浏览器 -->
+        <webview:WebView2 x:Name="wv" />
+
+        <!-- 遮罩层（网页未加载完成时显示） -->
+        <Grid x:Name="LoadingMask"
+              Background="#AA000000"
+              Visibility="Visible"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch">
+
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                <!-- 简易加载动画 -->
+                <Ellipse Width="40" Height="40" Fill="White">
+                    <Ellipse.RenderTransform>
+                        <RotateTransform x:Name="spinner" />
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <TextBlock Text="加载中…" 
+                           Foreground="White" 
+                           FontSize="18" 
+                           Margin="10"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- 动画触发 -->
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard RepeatBehavior="Forever">
+                            <DoubleAnimation Storyboard.TargetName="spinner"
+                                             Storyboard.TargetProperty="Angle"
+                                             From="0" To="360"
+                                             Duration="0:0:1" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Grid.Triggers>
+
+        </Grid>
+
+    </Grid>
+</Window>
